@@ -25,7 +25,7 @@
     "esbuild": "0.28.2",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "4.172.0"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
     "pg": "8.23.1"
