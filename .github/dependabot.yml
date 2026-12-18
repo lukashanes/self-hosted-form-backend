@@ -1,9 +1,11 @@
 version: 2
 updates:
+  # Regular npm updates are prepared upstream. Security updates still open pull requests here.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
