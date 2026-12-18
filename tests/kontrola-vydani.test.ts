@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { dotaz } from '../nastroje/nasad';
+import { sestav } from '../nastroje/vydani';
+import { kontrolaD1 } from '../src/beh/kontrola';
+import { d1 } from '../src/uloziste/d1';
+import { totoznost, znackaR2 } from '../src/uloziste/totoznost';
+import { FakeD1, FakeR2 } from './fakes';
+import { vstup, web } from './databaze';
+
+it('sestavený Worker ukáže číslo vydání jen ověřené kontrole vlastní brány', async () => {
+  const b = JSON.parse(await sestav('4.2.0', 'TEST', 'TEST'));
+  const modul = 'data:text/javascript;base64,' + Buffer.from(b.soubory['worker.mjs']).toString('base64');
+  const { default: worker } = await import(/* @vite-ignore */ modul);
+  const db = new FakeD1('migrations-web/0001_podani.sql') as unknown as D1Database;
+  const bucket = new FakeR2() as unknown as R2Bucket;
+  await totoznost(db, web.id, znackaR2(bucket, web.id));
+  const klic = 'TEST-' + crypto.randomUUID();
+  const env = { WEB_JSON: JSON.stringify(web), DB_TEST: db, PRECHOD_TEST: 'nove', BUCKET: bucket, KONTROLA: klic };
+  const posli = (req: Request): Promise<Response> => worker.fetch(req, env, {});
+  expect(await (await posli(new Request('https://example.com/zdravi'))).json()).toEqual({ ok: true });
+  expect((await posli(new Request('https://example.com/kontrola/test'))).status).toBe(404);
+  const req = dotaz('https://example.com', web.id, klic);
+  expect(await (await posli(req)).json()).toEqual({ verze: '4.2.0', stari: 0, nonce: req.headers.get('X-Nonce') });
+});
+
+it('původní úložiště nad novým schématem zapisuje a kontrola nevytvoří práci', async () => {
+  const d = new FakeD1('migrations-web/0001_podani.sql'), db = d as unknown as D1Database;
+  const r2 = new FakeR2() as unknown as R2Bucket;
+  await totoznost(db, web.id, znackaR2(r2, web.id));
+  const stare = d1(db, r2, web);
+  const a = vstup('overeno', Date.now() - 3000);
+  expect((await stare.prijmi(a)).druh).toBe('nove');
+  for (let i = 0; i < 2; i++) d.db.exec(readFileSync('migrations-web/0002_stari.sql', 'utf8'));
+  expect((await stare.prijmi(a)).druh).toBe('duplicita');
+  expect((await stare.prijmi(vstup('overeno', Date.now()))).druh).toBe('nove');
+  const pocty = () => ['podani', 'ukoly', 'udalosti'].map(t => d.db.prepare('SELECT count(*) n FROM ' + t).get()!.n);
+  const pred = pocty();
+  const klic = 'TEST-' + crypto.randomUUID();
+  const req = dotaz('https://example.com', web.id, klic);
+  const proved = (r: Request) => kontrolaD1(r, web.id, klic, db, r2);
+  expect((await proved(new Request(req.url))).status).toBe(404);
+  expect((await proved(dotaz('https://example.com', web.id, klic + 'x'))).status).toBe(404);
+  const odpoved = await proved(req);
+  expect(odpoved.headers.get('Cache-Control')).toBe('no-store');
+  const vysledek = await odpoved.json() as { stari: number };
+  expect(vysledek).toEqual({ verze: 'vyvoj', stari: expect.any(Number), nonce: req.headers.get('X-Nonce') });
+  expect(vysledek.stari).toBeGreaterThanOrEqual(3000);
+  expect((await proved(req)).status).toBe(404);
+  expect(pocty()).toEqual(pred);
+  expect(d.db.prepare("SELECT id FROM podani WHERE id LIKE 'TEST-%'").all()).toEqual([]);
+});

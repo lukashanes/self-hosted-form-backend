@@ -1,0 +1,12 @@
+node_modules/
+.dev.vars*
+.env*
+.wrangler/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.local.jsonc
+web.local.json
+.aktualizace/

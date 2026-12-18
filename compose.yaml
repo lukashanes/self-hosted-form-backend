@@ -1,0 +1,140 @@
+x-data: &data
+  WEB_JSON: /web.json
+  SOUBORY: /data
+  PGHOST: db
+  PGDATABASE: brana
+  PGUSER: brana
+  PGPASSWORD: ${BRANA_HESLO:?Chybí heslo brány}
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_REGION: ${S3_REGION:-}
+  S3_ACCESS: ${S3_ACCESS:-}
+  S3_SECRET: ${S3_SECRET:-}
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    networks: [vnitrni]
+    environment:
+      POSTGRES_DB: brana
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Chybí heslo správce databáze}
+      BRANA_HESLO: ${BRANA_HESLO:?Chybí heslo brány}
+    volumes:
+      - databaze:/var/lib/postgresql/data
+      - ./nastroje/role.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "brana"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  brana:
+    build:
+      context: .
+      target: brana
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [vnitrni, ven]
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 6m
+    environment:
+      <<: *data
+      HOST: 0.0.0.0
+      KONTROLA: ${KONTROLA:-}
+      ADMIN_TO: ${ADMIN_TO:?Chybí adresa správce}
+      SMTP_HOST: ${SMTP_HOST:?Chybí server SMTP}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:?Chybí účet SMTP}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?Chybí heslo SMTP}
+      LIMIT_IP: ${LIMIT_IP:-}
+      HLIDAT_ZALOHY: ${HLIDAT_ZALOHY:-0}
+      ZALOHY: /zalohy
+      DUVERYHODNA_PROXY: ${DUVERYHODNA_PROXY:-}
+      GS_URL: ${GS_URL:-}
+      GS_HMAC: ${GS_HMAC:-}
+    volumes:
+      - verze:/app/verze:ro
+      - proces:/app/proces
+      - soubory:/data
+      - ${ZALOHY:?Chybí adresář záloh}:/zalohy:ro
+      - ${WEB_JSON:-./web.local.json}:/web.json:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/zdravi').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 30s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
+  aktualizator:
+    profiles: [aktualizace]
+    build:
+      context: .
+      target: aktualizator
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+      brana: { condition: service_started }
+    networks: [vnitrni, ven]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      <<: *data
+      KONTROLA: ${KONTROLA:-}
+      LIMIT_IP: ${LIMIT_IP:-}
+      DUVERYHODNA_PROXY: ${DUVERYHODNA_PROXY:-}
+      BRANA_COMPOSE: "1"
+      BRANA_DOMOV: /app/verze
+      BRANA_VEREJNY: /verejny.pem
+      BRANA_WEB: ${BRANA_WEB:-}
+      BRANA_SCHRANKA: ${BRANA_SCHRANKA:-}
+      BRANA_TOKEN: ${BRANA_TOKEN:-}
+      BRANA_POTVRZENI: ${BRANA_POTVRZENI:-}
+    volumes:
+      - verze:/app/verze
+      - proces:/app/proces:ro
+      - aktualizace:/app/.aktualizace
+      - soubory:/data:ro
+      - ${WEB_JSON:-./web.local.json}:/web.json:ro
+      - type: bind
+        source: ${BRANA_VEREJNY:-./.aktualizace/verejny.pem}
+        target: /verejny.pem
+        read_only: true
+        bind: { create_host_path: false }
+
+  zaloha:
+    build:
+      context: .
+      target: zaloha
+    restart: unless-stopped
+    depends_on:
+      brana: { condition: service_healthy }
+    networks: [vnitrni, ven]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      <<: *data
+      ZALOHY: /zalohy
+    volumes:
+      - soubory:/data:ro
+      - ${WEB_JSON:-./web.local.json}:/web.json:ro
+      - ${ZALOHY:?Chybí adresář záloh}:/zalohy
+
+volumes:
+  databaze:
+  soubory:
+  verze:
+  proces:
+  aktualizace:
+
+networks:
+  vnitrni:
+    internal: true
+  ven: {}

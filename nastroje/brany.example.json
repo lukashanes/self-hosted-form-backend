@@ -1,0 +1,24 @@
+[
+  {
+    "web": "test-1", "druh": "cloudflare", "verze": "4.0.0-a",
+    "skupina": "test", "poradi": 1, "automatika": true,
+    "url": "https://test-1.example.com", "klic": "TEST_1",
+    "ucet": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "worker": "test-1", "d1": "00000000-0000-4000-8000-000000000001"
+  },
+  {
+    "web": "test-2", "druh": "cloudflare", "verze": "4.0.0-a",
+    "skupina": "pilot", "poradi": 2, "automatika": true,
+    "url": "https://test-2.example.com", "klic": "TEST_2",
+    "ucet": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "worker": "test-2", "d1": "00000000-0000-4000-8000-000000000002"
+  },
+  {
+    "web": "test-3", "druh": "server", "verze": "4.0.0-a",
+    "skupina": "vlastni", "poradi": 3, "automatika": true,
+    "url": "https://schranka.example.com", "klic": "TEST_3"
+  },
+  {
+    "web": "test-4", "druh": "server", "verze": "4.0.0-a",
+    "skupina": "klient", "poradi": 4, "automatika": false,
+    "url": "https://schranka.example.com", "klic": "TEST_4"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "test-gateway",
+  "main": "src/beh/vydani.ts",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "MAIL_FROM": "formulare@example.com",
+    "ADMIN_TO": "admin@example.com",
+    "PRECHOD_PRIKLAD": "nove",
+    "WEB_JSON": "{\"id\":\"priklad\",\"title\":\"TEST-web\",\"hosts\":[\"example.com\",\"www.example.com\"],\"turnstile\":\"PRIKLAD\",\"team\":\"admin@example.com\",\"from\":\"formulare@example.com\",\"forms\":{\"contact\":{\"title\":\"Kontakt\",\"fields\":{\"name\":{\"type\":\"text\",\"required\":true,\"max\":160},\"company\":{\"type\":\"text\",\"required\":false,\"max\":160},\"message\":{\"type\":\"text\",\"required\":true,\"max\":12000},\"email\":{\"type\":\"email\",\"required\":true,\"max\":254},\"context\":{\"type\":\"text\",\"required\":false,\"max\":200}}}}}"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB_PRIKLAD",
+      "database_name": "test-gateway",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations-web"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "test-gateway"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/10 * * * *"
+    ]
+  }
+}

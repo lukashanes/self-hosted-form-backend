@@ -1,0 +1,50 @@
+{
+  "id": "vyroba",
+  "title": "TEST-vyroba",
+  "hosts": [
+    "vyroba.example.com",
+    "www.vyroba.example.com"
+  ],
+  "turnstile": "PRIKLAD",
+  "team": "tym@vyroba.example.com",
+  "from": "formular@vyroba.example.com",
+  "forms": {
+    "lead": {
+      "title": "B2B poptávka",
+      "fields": {
+        "company": { "type": "text", "required": true, "max": 120 },
+        "name": { "type": "text", "required": true, "max": 100 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "phone": { "type": "phone", "required": false, "max": 30 },
+        "city": { "type": "text", "required": false, "max": 100 },
+        "interest": { "type": "choice", "required": true, "max": 100 },
+        "message": { "type": "text", "required": true, "max": 3000 },
+        "consent": { "type": "consent", "required": true, "max": 20 }
+      }
+    },
+    "box": {
+      "title": "Boxy na míru",
+      "fields": {
+        "lead_type": { "type": "choice", "required": false, "max": 100 },
+        "flavors": { "type": "text", "required": true, "max": 300 },
+        "company": { "type": "text", "required": true, "max": 120 },
+        "company_id": { "type": "text", "required": false, "max": 20 },
+        "name": { "type": "text", "required": true, "max": 100 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "phone": { "type": "phone", "required": false, "max": 30 },
+        "quantity": { "type": "number", "required": true, "max": 30 },
+        "deadline": { "type": "text", "required": false, "max": 20 },
+        "design_support": { "type": "choice", "required": true, "max": 100 },
+        "message": { "type": "text", "required": false, "max": 3000 },
+        "consent": { "type": "consent", "required": true, "max": 20 }
+      }
+    }
+  },
+  "hodnoty": {
+    "design_support": {
+      "complete": "Má hotová tisková data",
+      "draft": "Má logo a představu",
+      "full-service": "Chce kompletní návrh"
+    }
+  }
+}

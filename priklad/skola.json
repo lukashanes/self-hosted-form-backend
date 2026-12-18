@@ -1,0 +1,92 @@
+{
+  "id": "skola",
+  "title": "TEST-škola",
+  "hosts": [
+    "skola.example.com",
+    "www.skola.example.com",
+    "nahled.example.com"
+  ],
+  "turnstile": "PRIKLAD",
+  "team": "admin@example.com",
+  "from": "formular@notify.skola.example.com",
+  "forms": {
+    "prohlidka": {
+      "title": "Prohlídka",
+      "fields": {
+        "jmeno": { "type": "text", "required": true, "max": 160 },
+        "vek": { "type": "text", "required": false, "max": 60 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "telefon": { "type": "phone", "required": false, "max": 40 },
+        "zprava": { "type": "text", "required": false, "max": 3000 },
+        "souhlas": { "type": "consent", "required": true, "max": 20 }
+      }
+    },
+    "prihlaska": {
+      "title": "Přihláška",
+      "fields": {
+        "jmeno": { "type": "text", "required": true, "max": 160 },
+        "dite": { "type": "text", "required": true, "max": 160 },
+        "narozeni": { "type": "text", "required": false, "max": 30 },
+        "nastup": { "type": "choice", "required": false, "max": 100 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "telefon": { "type": "phone", "required": false, "max": 40 },
+        "dochazka": { "type": "choice", "required": false, "max": 100 },
+        "zprava": { "type": "text", "required": false, "max": 3000 },
+        "souhlas": { "type": "consent", "required": true, "max": 20 }
+      }
+    }
+  },
+  "kopie": [
+    "kopie@example.com"
+  ],
+  "tabulka": {
+    "klic": "SKOLA",
+    "test": [
+      "nahled.example.com"
+    ]
+  },
+  "potvrzeni": {
+    "kontakt": {
+      "email": "info@skola.example.com",
+      "telefon": "+420 000 000 001"
+    },
+    "formulare": {
+      "prohlidka": {
+        "predmet": "TEST-škola: vaši žádost o prohlídku jsme přijali",
+        "nadpis": "Děkujeme za zájem o prohlídku",
+        "odstavce": [
+          "Vaši žádost o prohlídku školky jsme v pořádku přijali.",
+          "Ozveme se vám s návrhem termínu."
+        ]
+      },
+      "prihlaska": {
+        "predmet": "TEST-škola: vaši přihlášku jsme přijali",
+        "nadpis": "Děkujeme za přihlášku",
+        "odstavce": [
+          "Vaši přihlášku do školky jsme v pořádku přijali.",
+          "Ozveme se vám s dalším postupem a termínem."
+        ]
+      }
+    }
+  },
+  "popisky": {
+    "jmeno": "Rodič",
+    "narozeni": "Datum narození dítěte"
+  },
+  "hodnoty": {
+    "dochazka": {
+      "1": "1 den",
+      "2": "2 dny",
+      "3": "3 dny",
+      "4": "4 dny",
+      "5-celodenni": "5 dní, celodenní",
+      "5-dopoledni": "5 dní, dopolední",
+      "nevim": "Ještě nevím"
+    }
+  },
+  "vzhled": {
+    "hlavicka": "#113355",
+    "akcent": "#335577",
+    "roh": 12
+  }
+}

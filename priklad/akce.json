@@ -1,0 +1,28 @@
+{
+  "id": "akce",
+  "title": "TEST-akce",
+  "hosts": [
+    "akce.example.com",
+    "www.akce.example.com"
+  ],
+  "turnstile": "PRIKLAD",
+  "team": "tym@akce.example.com",
+  "from": "formular@akce.example.com",
+  "forms": {
+    "poptavka": {
+      "title": "Poptávka",
+      "fields": {
+        "name": { "type": "text", "required": true, "max": 160 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "phone": { "type": "phone", "required": false, "max": 30 },
+        "eventType": { "type": "choice", "required": false, "max": 100 },
+        "service": { "type": "choice", "required": false, "max": 100 },
+        "date": { "type": "text", "required": false, "max": 40 },
+        "location": { "type": "text", "required": false, "max": 200 },
+        "guests": { "type": "text", "required": false, "max": 30 },
+        "message": { "type": "text", "required": false, "max": 5000 },
+        "consent": { "type": "consent", "required": true, "max": 20 }
+      }
+    }
+  }
+}

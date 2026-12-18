@@ -1,0 +1,26 @@
+{
+  "id": "kurzy",
+  "title": "TEST-kurzy",
+  "hosts": [
+    "kurzy.example.com"
+  ],
+  "turnstile": "PRIKLAD",
+  "team": "admin@example.com",
+  "from": "formulare@example.com",
+  "forms": {
+    "prihlaska": {
+      "title": "Přihláška",
+      "fields": {
+        "kurz": { "type": "choice", "required": true, "max": 100 },
+        "dite": { "type": "text", "required": true, "max": 160 },
+        "narozeni": { "type": "number", "required": true, "max": 30 },
+        "rodic": { "type": "text", "required": true, "max": 160 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "telefon": { "type": "phone", "required": true, "max": 30 },
+        "zprava": { "type": "text", "required": false, "max": 3000 },
+        "souhlas": { "type": "consent", "required": true, "max": 20 }
+      }
+    }
+  },
+  "dev": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test",
+  "title": "TEST-web",
+  "hosts": ["example.com"],
+  "team": "tym@example.com",
+  "from": "formular@example.com",
+  "turnstile": "",
+  "forms": {
+    "kontakt": {
+      "title": "Kontakt",
+      "fields": {
+        "email": { "type": "email", "required": true, "max": 254 },
+        "message": { "type": "text", "required": true, "max": 2000 }
+      },
+      "files": { "pole": ["soubor"], "max": 2, "mb": 10 }
+    }
+  }
+}

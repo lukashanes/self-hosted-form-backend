@@ -1,0 +1,39 @@
+{
+  "id": "obchod",
+  "title": "TEST-obchod",
+  "hosts": [
+    "obchod.example.com",
+    "www.obchod.example.com"
+  ],
+  "turnstile": "PRIKLAD",
+  "team": "tym@obchod.example.com",
+  "from": "formular@obchod.example.com",
+  "forms": {
+    "poptavka": {
+      "title": "Poptávka",
+      "fields": {
+        "lang": { "type": "choice", "required": false, "max": 100 },
+        "name": { "type": "text", "required": false, "max": 120 },
+        "email": { "type": "email", "required": true, "max": 254 },
+        "phone": { "type": "phone", "required": false, "max": 30 },
+        "company_id": { "type": "text", "required": false, "max": 16 },
+        "company_name": { "type": "text", "required": false, "max": 200 },
+        "street": { "type": "text", "required": false, "max": 200 },
+        "city": { "type": "text", "required": false, "max": 100 },
+        "postal_code": { "type": "text", "required": false, "max": 12 },
+        "country": { "type": "choice", "required": false, "max": 100 },
+        "shop_url": { "type": "text", "required": false, "max": 300 },
+        "message": { "type": "text", "required": false, "max": 4000 },
+        "newsletter": { "type": "choice", "required": false, "max": 100 }
+      }
+    }
+  },
+  "hodnoty": {
+    "lang": {
+      "cs": "čeština",
+      "en": "angličtina",
+      "de": "němčina",
+      "sk": "slovenština"
+    }
+  }
+}
